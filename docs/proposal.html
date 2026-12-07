@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Clone Hackathon Round 1 proposal, Jiin Jeon</title>
+<style>
+  @font-face { font-family: 'Geist'; src: url('../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Geist Mono'; src: url('../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 16mm 17mm 16mm 17mm; }
+  :root {
+    --text: #1c1f26; --text-2: #4a505c; --text-3: #6b717d; --line: #dcdfe5; --panel: #f3f4f6;
+    --accent: #c94a22; --accent-soft: #fbe9e2;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 400 9.6pt/1.5 'Geist', sans-serif; color: var(--text); }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.015em; text-wrap: balance; }
+  h1 { font-size: 25pt; line-height: 1.12; font-weight: 640; letter-spacing: -0.03em; }
+  h2 { font-size: 14.5pt; font-weight: 640; margin: 0 0 7pt; }
+  h3 { font-size: 10.4pt; font-weight: 620; margin: 12pt 0 4pt; }
+  p { margin: 0 0 6pt; max-width: 72ch; }
+  ul { margin: 0 0 6pt; padding-left: 14pt; }
+  li { margin-bottom: 2.5pt; }
+  code, .mono { font-family: 'Geist Mono', monospace; font-size: 8.4pt; }
+  pre { margin: 0 0 8pt; padding: 8pt 10pt; background: var(--panel); border-radius: 5pt; font: 400 7.9pt/1.45 'Geist Mono', monospace; white-space: pre; overflow: hidden; }
+  a { color: var(--accent); text-decoration: none; }
+  strong { font-weight: 620; }
+  section { break-inside: avoid-page; }
+  .cover { break-after: page; }
+  .page + .page { margin-top: 16pt; }
+  .shots, .rule, pre, .flow, table { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .muted { color: var(--text-2); }
+  .small { font-size: 8.4pt; color: var(--text-3); }
+
+  .cover { display: grid; grid-template-rows: auto 1fr auto; min-height: 263mm; }
+  .cover-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; color: var(--text-3); padding-bottom: 10pt; border-bottom: 1px solid var(--line); }
+  .cover-main { padding-top: 26mm; }
+  .cover-main h1 { max-width: 15ch; }
+  .lede { font-size: 12pt; line-height: 1.45; color: var(--text-2); max-width: 52ch; margin-top: 12pt; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt 18pt; margin-top: 22pt; padding-top: 12pt; border-top: 1px solid var(--line); }
+  .facts dt { font-size: 8pt; color: var(--text-3); }
+  .facts dd { margin: 1pt 0 0; font-weight: 560; }
+  .cover-shot { margin-top: 18pt; border: 1px solid var(--line); border-radius: 6pt; overflow: hidden; }
+  .cover-shot img { display: block; width: 100%; }
+  .cover-foot { font-size: 8.4pt; color: var(--text-3); padding-top: 10pt; border-top: 1px solid var(--line); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+  .plan { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8.9pt; }
+  .plan th { text-align: left; font-weight: 600; color: var(--text-3); font-size: 8pt; padding: 0 8pt 4pt 0; border-bottom: 1px solid var(--line); }
+  .plan td { vertical-align: top; padding: 5pt 8pt 5pt 0; border-bottom: 1px solid var(--line); }
+  .plan td:first-child { white-space: nowrap; font-family: 'Geist Mono', monospace; font-size: 8.2pt; color: var(--accent); width: 58pt; }
+  .plan td:nth-child(2) { font-weight: 560; width: 110pt; }
+
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 6pt 0 10pt; }
+  .flow div { position: relative; padding: 7pt 9pt; border: 1px solid var(--line); margin-right: 9pt; border-radius: 5pt; font-size: 8.6pt; background: #fff; }
+  .flow div::after { content: ''; position: absolute; right: -8pt; top: 50%; width: 6pt; border-top: 1.5px solid var(--text-3); }
+  .flow div:last-child::after { display: none; }
+  .flow b { display: block; font-weight: 620; margin-bottom: 1pt; }
+  .flow .fail { border-color: var(--accent); background: var(--accent-soft); }
+
+  .shots { display: grid; grid-template-columns: 2.6fr 1fr; gap: 10pt; align-items: start; margin: 8pt 0; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 5pt; }
+  figcaption { font-size: 8pt; color: var(--text-3); margin-top: 3pt; }
+
+  .proof { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+  .proof td { vertical-align: top; padding: 6pt 10pt 6pt 0; border-bottom: 1px solid var(--line); }
+  .proof td:first-child { width: 132pt; font-weight: 600; }
+  .proof .mono { color: var(--accent); }
+  .score { width: 100%; border-collapse: collapse; font-size: 8.9pt; margin-top: 4pt; }
+  .score td { vertical-align: top; padding: 5pt 10pt 5pt 0; border-bottom: 1px solid var(--line); }
+  .score td:first-child { width: 150pt; font-weight: 600; }
+  .score td:nth-child(2) { width: 32pt; font-family: 'Geist Mono', monospace; color: var(--accent); }
+  .rule { padding: 9pt 11pt; border: 1px solid var(--line); border-radius: 5pt; margin-top: 8pt; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="cover-top"><span>haX.baby Clone Hackathon, Round 1</span><span>Proposal and builder profile</span></div>
+  <div class="cover-main">
+    <h1>Rebuild any web app in 72 hours by treating every change as data</h1>
+    <p class="lede">A replication blueprint, a working reference case I rebuilt from scratch (Tideline, a keyboard-first issue tracker), and the tests and parity tools I will bring to the finale.</p>
+    <dl class="facts">
+      <div><dt>Builder</dt><dd>Jiin Jeon, solo</dd></div>
+      <div><dt>Based in</dt><dd>Busan, South Korea</dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/lutimize">github.com/lutimize</a></dd></div>
+      <div><dt>Reference case</dt><dd>Keyboard-first issue tracker</dd></div>
+      <div><dt>Stack</dt><dd>React 19, TypeScript, Vite</dd></div>
+      <div><dt>Proof in the repo</dt><dd>18 unit tests, 14 browser checks</dd></div>
+    </dl>
+    <div class="cover-shot"><img src="assets/desktop-detail.png" alt="Tideline issue list with the detail pane open" /></div>
+  </div>
+  <div class="cover-foot">Tideline is my own clean-room study. It does not copy code, assets, names or brand colours from any product. AI tool use is disclosed in the stack section.</div>
+</div>
+
+<div class="page">
+  <section>
+    <h2>How I take a product apart</h2>
+    <p>Every interactive web app reduces to the same five layers. I inventory them in this order on the target, because each layer constrains the next and the parity checklist can be mapped onto them one to one.</p>
+    <ul>
+      <li><strong>Surface tokens.</strong> Colour ramp, type scale, spacing step, radii, shadows, motion curves. Measured from the live target in my own browser and written down as CSS custom properties before any component exists.</li>
+      <li><strong>Layout grid.</strong> Shell tracks, container widths, the breakpoints where tracks collapse, and what each element becomes below 768px and at 390px.</li>
+      <li><strong>Component tree.</strong> Named from what the user sees, with one owner for each piece of state.</li>
+      <li><strong>State model.</strong> The data, the derived views, and every way the data changes. Changes are values (see the state model).</li>
+      <li><strong>Interaction layer.</strong> Keyboard map, focus order, pointer, optimistic feedback, empty, loading, error and offline states, and motion.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>72-hour plan for the sealed target</h3>
+    <p class="muted">Kickoff 3 January 17:17 IST (20:47 in Korea). Times are hours from kickoff. The parity checklist decides the order inside each block.</p>
+    <table class="plan">
+      <tr><th>Hours</th><th>Block</th><th>Output</th></tr>
+      <tr><td>0 to 3</td><td>Inventory</td><td>Walk every screen of the target by hand on desktop and a 390px window. Map the parity checklist onto the five layers. Save reference screenshots by hand at 1440, 1024, 768 and 390.</td></tr>
+      <tr><td>3 to 8</td><td>Tokens and shell</td><td>Custom properties for colour (light and dark), type, spacing, radii and motion. App shell grid with its breakpoints. Deploy the empty shell so the live URL exists from hour 8.</td></tr>
+      <tr><td>8 to 30</td><td>Core workflows</td><td>Domain types, the op model and the history reducer with unit tests first, then the screens for the two or three workflows the checklist weights most.</td></tr>
+      <tr><td>30 to 48</td><td>Depth</td><td>Keyboard map, command menu, bulk actions, persistence, undo, every empty, error and offline state. Browser tests for each workflow.</td></tr>
+      <tr><td>48 to 62</td><td>Fidelity pass</td><td>Screenshot our build at the same widths, overlay against the references, fix the largest misalignments first. Motion curves and timing by eye against the target.</td></tr>
+      <tr><td>62 to 68</td><td>Hardening</td><td>Full test run, 390px overflow check, contrast check in both themes, console error check, slow and failing network runs.</td></tr>
+      <tr><td>68 to 72</td><td>Ship</td><td>Final deploy, setup guide in the README, AI disclosure, 60-second walkthrough video, submission. Nothing new is started after hour 66.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h3>How I will meet the four judging criteria</h3>
+    <table class="score">
+      <tr><td>Visual and typographic fidelity</td><td>35</td><td>Tokens before components; screenshot overlay at fixed widths so fidelity is measured, not guessed; grid tracks copied as proportions, not pixel hacks.</td></tr>
+      <tr><td>Workflow depth and app state</td><td>25</td><td>Real state with persistence, undo and rollback from the op model instead of screens that only look right.</td></tr>
+      <tr><td>Motion and interaction feel</td><td>25</td><td>Keyboard map first, shared easing tokens, transitions on transform and opacity only, reduced-motion respected.</td></tr>
+      <tr><td>Clean-room code and reliability</td><td>15</td><td>Everything written from scratch, typed, tested in CI-style scripts, no console errors, public repo with a setup guide.</td></tr>
+    </table>
+  </section>
+</div>
+
+<div class="page">
+  <section>
+    <h2>Reference case blueprint: Tideline</h2>
+    <p>I rebuilt the core of a keyboard-first issue tracker as the reference case, because it packs every hard part of the brief into one screen: dense layout, a command menu, multi-select, optimistic saves and many states. Tideline is a functional study with its own name, colours and icons.</p>
+    <div class="two">
+      <div>
+        <h3>Component tree</h3>
+<pre>App                     view, filter, focus, selection, overlay
++- Sidebar              views with live counts, new issue,
+|                       command menu, sync test switch
++- Topbar               view title, count, filter (/)
++- BulkBar              shown while 1+ issues are selected
++- IssueList            groups in workflow order
+|  +- GroupHeader       collapse, count, add in group
+|  `- Row (memo)        priority, id, status, title,
+|                       labels, date, assignee, pending
++- DetailPane           title and description drafts,
+|                       status, priority, assignee, labels
++- Picker               command menu and every property
+|                       menu: filter, arrows, number keys
++- CreateDialog         validation, Ctrl Enter, create more
++- Shortcuts (?)
+`- Toasts               undo, retry, errors (aria-live)</pre>
+      </div>
+      <div>
+        <h3>Routes and layout grid</h3>
+        <ul>
+          <li>One route; views (Active, Backlog, All, Mine) are state. On the target I mirror its real routes.</li>
+          <li>Shell: <code>236px | 1fr | 360-420px</code> CSS grid. The detail track exists only while an issue is open.</li>
+          <li>Below 1100px the detail pane becomes a sheet over the list.</li>
+          <li>Below 768px the sidebar is a drawer that is not rendered while closed, rows drop labels and dates, and the detail pane is full screen.</li>
+          <li>Sticky topbar and group headers; rows are a fixed 40px (44px on touch) for a steady rhythm.</li>
+        </ul>
+        <h3>State and persistence scope</h3>
+        <ul>
+          <li>Data: issues keyed by id, next number, schema version.</li>
+          <li>Derived on render: view filter, grouping, sort, keyboard order.</li>
+          <li>Saved locally with a versioned schema, a v1 migration, and recovery that keeps unreadable data aside instead of crashing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>State model</h3>
+<pre>type Op =
+  | { kind: 'create';  issue: Issue }
+  | { kind: 'delete';  issues: Issue[] }
+  | { kind: 'restore'; issues: Issue[] }
+  | { kind: 'update';  changes: { id, from: Patch, to: Patch, fromAt, toAt }[] }
+
+applyOp(db, op) -> db
+invertOp(op)    -> op   create &lt;-&gt; delete, delete &lt;-&gt; restore, update swaps from/to
+history = { db, undo: Op[], redo: Op[], pending: opId[] }
+actions: do | confirmed | failed | undo | redo</pre>
+    <p>Because a change is a value, the same three functions give optimistic UI, undo and redo, and rollback of a failed save. A bulk edit on twelve issues is one op, so it is one undo step and one server call.</p>
+    <div class="flow">
+      <div><b>Edit</b>Key press or click builds an op from current data</div>
+      <div><b>Apply now</b>Reducer applies it; rows show a pending state</div>
+      <div><b>Send</b>Op goes to the sync server</div>
+      <div class="fail"><b>Confirm or revert</b>Success clears pending. Failure applies the inverse of that op only, and a toast offers Retry</div>
+    </div>
+  </section>
+</div>
+
+<div class="page">
+  <section>
+    <h2>The hardest workflow and how I test it</h2>
+    <p><strong>Bulk edit on an unreliable network.</strong> The user selects several issues, changes their priority, and keeps working while the save is in flight. The save fails. Only that change may revert; edits made after it must stay; the undo history must stay coherent; and the user must see what happened and be able to retry.</p>
+    <p>Most rebuilds fail this by snapshotting the whole list before a save and restoring the snapshot, which silently throws away later edits. Tideline reverts by applying the inverse of the failed op only.</p>
+    <h3>Tests in the repository</h3>
+    <ul>
+      <li><strong>Unit (Vitest, 18 tests).</strong> Ops invert exactly, including timestamps; a failed op rolls back alone while a later op survives; undo then redo returns identical data; a new change clears redo; selectors, keyboard order, migration, corrupt-data recovery and storage that throws.</li>
+      <li><strong>Mutation check.</strong> I removed the rollback line from the reducer and confirmed the rollback test fails, then restored it, so the test proves the behaviour rather than passing by accident.</li>
+      <li><strong>Browser (headless Chromium, 14 checks).</strong> Keyboard navigation, create and reload, status by number key and undo, bulk priority as one undo step, optimistic change visible before the server answers then reverted with an error toast and a working Retry, command menu search, filtered empty state, corrupt saved data, no console errors, dark theme, and no horizontal overflow at 390, 768 and 1024px.</li>
+    </ul>
+  </section>
+  <div class="shots">
+    <figure><img src="assets/desktop-rollback.png" alt="Error toast after a failed save was reverted" /><figcaption>Failing sync switched on: the priority change appeared at once, then reverted with a Retry action.</figcaption></figure>
+    <figure><img src="assets/w390-list.png" alt="Tideline at 390px wide" /><figcaption>390px: same data, drawer navigation, no horizontal scroll.</figcaption></figure>
+  </div>
+  <section>
+    <h3>Responsiveness approach</h3>
+    <p>I copy the target's breakpoints rather than inventing my own, then verify at the widths the judges open: 1440, 1280, 1024, 768 and 390, in light and dark. A script screenshots our build at each width, and a local overlay page diffs those against reference screenshots I take by hand. Horizontal overflow at 390px is a failing test, not a visual check.</p>
+  </section>
+</div>
+
+<div class="page">
+  <section>
+    <h2>Stack, roles and rules</h2>
+    <div class="two">
+      <div>
+        <h3>Preferred stack</h3>
+        <ul>
+          <li>React 19 with TypeScript (strict) on Vite. If the target is content-heavy with real routes, Next.js instead.</li>
+          <li>Plain CSS with custom properties as the token layer, so values can be copied from measurements one to one.</li>
+          <li>Vitest for domain logic, Playwright for the browser, all runnable from npm scripts.</li>
+          <li>Static deploy on Vercel from the public repository; the live URL exists from hour 8.</li>
+          <li>Icons from an open-source set; fonts self-hosted.</li>
+        </ul>
+        <h3>Squad</h3>
+        <p>Solo. I cover design measurement, front-end engineering, state and testing, deployment and the walkthrough video. I have shipped products alone from interface to server, so one person owning every layer is how I already work.</p>
+      </div>
+      <div>
+        <h3>Clean-room rules I follow</h3>
+        <ul>
+          <li>No target bundles, no scraped HTML or CSS, no HTTrack, curl or wget dumps, no hotlinked stylesheets or fonts.</li>
+          <li>Reference screenshots are taken by hand in a normal browser. No script ever requests the target.</li>
+          <li>Measurements are written down as tokens and rebuilt; nothing compiled is copied.</li>
+        </ul>
+        <h3>AI tool disclosure</h3>
+        <p>Claude (Anthropic), used through Claude Code, drafted the Tideline code, the tests, the README and this proposal text, and ran the builds, tests and screenshots. I chose the reference case and scope, review the code and am responsible for every line. In the finale I will keep the same disclosure file in the repository, listing exactly what each tool did. No AI image, audio or video generation was used.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="page">
+  <section>
+    <h2>Builder profile and proof of work</h2>
+    <p>I study computer science at Kyungnam College of Information &amp; Technology in Busan (final semester, graduating February 2027) and run a one-person software business. Everything below was built by me unless marked otherwise.</p>
+    <table class="proof">
+      <tr><td>GitHub<br /><a class="mono" href="https://github.com/lutimize">github.com/lutimize</a></td><td>Public profile with my repositories.</td></tr>
+      <tr><td>Tideline (this case)<br /><span class="mono">REPO_URL</span><br /><span class="mono">LIVE_URL</span></td><td>The reference case in this proposal: React 19, TypeScript, Vite; op model, history reducer, persistence with migration; 18 unit tests and 14 browser checks; parity screenshot and overlay tools.</td></tr>
+      <tr><td>Lutimize<br /><a class="mono" href="https://lutimize.com">lutimize.com</a></td><td>Windows performance software and the website that sells it, built and run alone since 2025: payment integration and licence delivery, admin dashboard, Linux server with Nginx, PostgreSQL, Redis and Cloudflare. About 25,000 sign-ups as of October 2026.</td></tr>
+      <tr><td>Beorimgil<br /><a class="mono" href="https://beorimgil.vercel.app">beorimgil.vercel.app</a></td><td>AI guide to disposing of large household waste in Busan. Grand prize, 2026 K-AWARDS university division (public and ESG digital innovation). Solo entry.</td></tr>
+      <tr><td>Lusite<br /><a class="mono" href="https://lusite.kr">lusite.kr</a></td><td>My one-person web studio: the main site and more than 100 industry website templates.</td></tr>
+      <tr><td>Streakfit<br /><a class="mono" href="https://github.com/lutimize/streakfit">github.com/lutimize/streakfit</a></td><td>Habit tracking web app (Node.js, Express, EJS, Firestore): login API with bcrypt and httpOnly JWT, REST CRUD with ownership checks, unit tests. Two-person class project; I did all of the development.</td></tr>
+    </table>
+  </section>
+  <div class="rule">
+    <strong>Why me for the finale.</strong> I have taken products from an empty folder to paying users by myself, so I am used to deciding fast what to build first and to finishing. Rebuilding Tideline for this round gave me a tested op model, a key map, a picker, a toast system and parity tooling that transfer to whatever product is unsealed on 3 January.
+  </div>
+  <p class="small" style="margin-top:12pt">Contact through the haX.baby dashboard or Unstop.</p>
+</div>
+
+</body>
+</html>

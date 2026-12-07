@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Parity overlay</title>
+<style>
+  :root { --bg: #f4f5f7; --text: #1d2026; --line: #d5d8de; --accent: #d9542b; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17191d; --text: #eceef2; --line: #33363d; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  label { display: inline-flex; gap: 6px; align-items: center; }
+  .drop { flex: 1 1 220px; border: 1.5px dashed var(--line); border-radius: 6px; padding: 8px 10px; }
+  .drop.has { border-color: var(--accent); }
+  #stage { position: relative; margin: 16px; width: max-content; }
+  #stage img { display: block; }
+  #ours { position: absolute; left: 0; top: 0; }
+  .diff #ours { mix-blend-mode: difference; opacity: 1 !important; }
+  output { font-variant-numeric: tabular-nums; }
+  p { margin: 16px; max-width: 70ch; }
+</style>
+</head>
+<body>
+<header>
+  <label class="drop" id="dropA">Reference screenshot <input type="file" accept="image/*" data-target="ref" /></label>
+  <label class="drop" id="dropB">Our build screenshot <input type="file" accept="image/*" data-target="ours" /></label>
+  <label>Opacity <input id="op" type="range" min="0" max="100" value="50" /></label>
+  <label><input id="diff" type="checkbox" /> Difference</label>
+  <span>Offset <output id="off">0, 0</output> (arrow keys, Shift = 10px)</span>
+</header>
+<p>Compares two screenshots you saved yourself at the same viewport size. Nothing is fetched from any site: this tool only reads the two local files you pick. In Difference mode, matching pixels turn black and every misaligned edge lights up.</p>
+<div id="stage"></div>
+<script>
+  const stage = document.getElementById('stage');
+  // Images are created only once a file is picked, so the page never shows an empty image box.
+  const imgs = {};
+  const getImg = (id) => {
+    if (!imgs[id]) {
+      imgs[id] = Object.assign(document.createElement('img'), { id, alt: id === 'ref' ? 'Reference' : 'Our build' });
+      if (id === 'ours') imgs[id].style.opacity = document.getElementById('op').value / 100;
+      id === 'ref' ? stage.prepend(imgs[id]) : stage.append(imgs[id]);
+    }
+    return imgs[id];
+  };
+  let dx = 0, dy = 0;
+  const place = () => { if (imgs.ours) imgs.ours.style.transform = `translate(${dx}px, ${dy}px)`; document.getElementById('off').value = `${dx}, ${dy}`; };
+  document.querySelectorAll('input[type=file]').forEach((inp) => inp.addEventListener('change', () => {
+    const f = inp.files[0];
+    if (!f) return;
+    getImg(inp.dataset.target).src = URL.createObjectURL(f);
+    place();
+    inp.parentElement.classList.add('has');
+  }));
+  const op = document.getElementById('op');
+  op.addEventListener('input', () => { if (imgs.ours) imgs.ours.style.opacity = op.value / 100; });
+  document.getElementById('diff').addEventListener('change', (e) => stage.classList.toggle('diff', e.target.checked));
+  addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 10 : 1;
+    const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (!moves[e.key] || e.target.type === 'range') return;
+    e.preventDefault();
+    dx += moves[e.key][0]; dy += moves[e.key][1];
+    place();
+  });
+</script>
+</body>
+</html>
